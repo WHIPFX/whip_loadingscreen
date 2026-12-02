@@ -5,7 +5,7 @@ lua54 'yes'
 name 'whip_loadingscreen'
 author 'Whippy'
 description 'Loading screen — the whip logo over a drifting blueprint, its I the loading light.'
-version '1.6.2'
+version '1.6.3'
 whip_updates 'WHIPFX/whip_loadingscreen'   -- whip_core checks this repository's releases for a newer version
 
 -- the page players see while they connect; whip_core closes it once they are in the world
