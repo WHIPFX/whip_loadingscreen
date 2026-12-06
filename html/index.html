@@ -21,13 +21,22 @@
     document.head.appendChild(link);
   })();
 </script>
+<!-- "three" for whip's 3D map (js/map.js loads whip_core's html/js/map3d, which imports it by that name): the
+     blueprint's own copy, so the page has one three.js. -->
+<script type="importmap">
+{ "imports": { "three": "./bp/vendor/three.module.min.js" } }
+</script>
 </head>
 <body>
 
 <!-- The blueprint, drawn with three.js on #bp (bp/), the black it fades in from, and the logo over both. If it cannot
-     run (no WebGL 2), the screen stays black under the logo: there is no other version. -->
+     run (no WebGL 2), the screen stays black under the logo: there is no other version.
+     Once the game has loaded, whip's 3D map (#map, js/map.js) takes the blueprint's place, and at the end flies onto
+     the landing page's shot and fades to it; #scrim is the landing page's dark pool behind the logo. -->
 <canvas id="bp" aria-hidden="true"></canvas>
+<canvas id="map" aria-hidden="true"></canvas>
 <div id="curtain"></div>
+<div id="scrim"></div>
 
 <!--
   THE WHIP LOGO, drawn as shapes (not a picture) so the I's four circles can light one at a time:
@@ -72,6 +81,7 @@
 </div>
 
 <script type="module" src="bp/start.js"></script>
+<script type="module" src="js/map.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/logo.js"></script>
 </body>

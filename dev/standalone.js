@@ -80,7 +80,7 @@ const importMap = {
 // ---- the page: index.html's body, everything inline
 const index = text('index.html');
 let body = index.slice(index.indexOf('<body>') + '<body>'.length, index.indexOf('</body>'))
-    .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>\s*/g, '');   // the three script tags, inlined below instead
+    .replace(/<script\b[^>]*\bsrc=[^>]*><\/script>\s*/g, '');   // the script tags: inlined below instead (js/map.js, the game's only, left out)
 
 // ---- a mode's page: its markup in place of the logo (the logo's note and its div out), or after it; its font inline
 const modeFile = (p) => fs.readFileSync(path.join(__dirname, MODE_NAME, p), 'utf8');

@@ -9,6 +9,8 @@
 :root {
     /* How long the blueprint takes to fade in from black when the screen first shows. */
     --bp-fade-in: 1.4s;
+    /* How long the blueprint takes to give way to whip's 3D map once the game has loaded (js/map.js). */
+    --map-fade-in: 1.8s;
 }
 
 html, body {
@@ -19,6 +21,55 @@ html, body {
     overflow: hidden;
     background: #000;
 }
+
+/* ========================================
+   THE END OF THE LOAD (js/map.js)
+
+   Once the game has loaded, whip's 3D map fades in over the blueprint (.map-on). At the hand-over (.landing) the map
+   flies onto the landing page's shot, then the whole page but the logo fades away (.reveal) with the black behind it,
+   so the game's own picture of the same shot shows through, and the logo settles exactly where the landing page shows
+   its own (whip_core's css/landing.css: centred together with "Press any button to continue" under it, 4.4vh down,
+   1.2 lines of max(13px, 1.5vh)). Without the landing page the page fades to black instead (.black).
+   ======================================== */
+
+:root {
+    --landing-lift: calc((4.4vh + 1.2 * max(13px, 1.5vh)) / 2);
+    --land-ms: 2600ms;      /* the flight; js/map.js sets it from whip_core's message */
+    --reveal-ms: 900ms;     /* the fade to the game; the same */
+}
+
+html.reveal, html.reveal body { background: transparent; }
+
+#map {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--map-fade-in) ease-in-out;
+}
+.map-on #map { opacity: 1; }
+
+/* The landing page's dark pool behind the logo (whip_core's #landing background), there when the page swaps. */
+#scrim {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 58% 42% at 50% 50%,
+        rgba(0, 0, 0, 0.34) 0%,
+        rgba(0, 0, 0, 0.14) 55%,
+        rgba(0, 0, 0, 0) 100%);
+    opacity: 0;
+    transition: opacity var(--reveal-ms) ease-in-out;
+}
+
+.reveal #bp, .reveal #map, .black #bp, .black #map, .black #logo {
+    opacity: 0;
+    transition: opacity var(--reveal-ms) ease-in-out;
+}
+.reveal #scrim { opacity: 1; }
 
 /* Black over the blueprint, fading away as the screen first shows (held until its first frame: bp/bp.css). The
    logo is above it, there at once. */
@@ -62,6 +113,13 @@ html, body {
     transform: translate(-50%, -50%);
     pointer-events: none;
     filter: drop-shadow(0 4px 22px rgba(0, 0, 0, 0.6));
+}
+
+/* The hand-over: up to where the landing page's logo is, its shadow (THE END OF THE LOAD, above). */
+.landing #logo {
+    transform: translate(-50%, calc(-50% - var(--landing-lift)));
+    filter: drop-shadow(0 0.4vh 2.2vh rgba(0, 0, 0, 0.45));
+    transition: transform var(--land-ms) cubic-bezier(0.65, 0, 0.35, 1), filter var(--land-ms) ease-in-out;
 }
 
 #logo svg {

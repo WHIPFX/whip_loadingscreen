@@ -11,8 +11,9 @@
    so every icon comes up before any comes up twice, and never the same one twice running. The
    icon fades out with its circle's light.
 
-   Nothing to do with the load events: it runs from the first frame until the game takes the
-   loading screen away.
+   Nothing to do with the load events: it runs from the first frame until the hand-over to the
+   landing page, where it stops (the 'whip-logo-stop' event, js/map.js) and the lit circle fades:
+   the landing page's own light starts from the top as this page goes.
    ======================================== */
 
 (function () {
@@ -90,9 +91,14 @@
     var at = 0;
     light(dots[at]);
 
-    setInterval(function () {
+    var timer = setInterval(function () {
         dots[at].classList.remove('lit');           // fades (loading.css), its icon with it
         at = (at + 1) % dots.length;
         light(dots[at]);
     }, STEP_MS);
+
+    document.addEventListener('whip-logo-stop', function () {
+        clearInterval(timer);
+        dots[at].classList.remove('lit');
+    });
 })();
