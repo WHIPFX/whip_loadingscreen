@@ -7,6 +7,7 @@ author 'Whippy'
 description 'Loading screen — the whip logo over a drifting blueprint, its I the loading light.'
 version '1.6.3'
 whip_updates 'WHIPFX/whip_loadingscreen'   -- whip_core checks this repository's releases for a newer version
+whip_requires '1.6.3'   -- the whip_core it is built for: the setup report flags an older one
 
 -- the page players see while they connect; whip_core closes it once they are in the world
 loadscreen 'html/index.html'
