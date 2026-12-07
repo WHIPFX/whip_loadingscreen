@@ -9,12 +9,13 @@ shown from the moment a player connects until they're in the world.
   interaction icons.
 - **A blueprint of WHIP.** Behind the logo, a blueprint sheet tilted in 3D drifts past, drawn with garages, a shop, a
   house, Director runs and interaction prompts.
+- **Straight into WHIP.** It stays up until WHIP closes it, so FiveM's own view of a bridge never shows in between.
 - **A fallback.** A game that can't run WebGL 2 shows the logo on black.
 
 ## Requirements
 
-None. It's a web page with no scripts of its own. On a WHIP server, `whip_core` closes it once the player is in the
-world.
+`whip_core`, which closes it once the player is in the world. It's a web page with no scripts of its own, and it stays
+up until a script closes it: without WHIP, that script must call `ShutdownLoadingScreenNui()`.
 
 ## Installation
 

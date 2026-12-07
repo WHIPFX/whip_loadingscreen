@@ -11,6 +11,9 @@ whip_updates 'WHIPFX/whip_loadingscreen'   -- whip_core checks this repository's
 -- the page players see while they connect; whip_core closes it once they are in the world
 loadscreen 'html/index.html'
 
+-- stays up until whip_core closes it, so FiveM's own in-between view (a camera on a bridge) never shows
+loadscreen_manual_shutdown 'yes'
+
 -- the page: the whip logo, and the blueprint drawn behind it (html/bp)
 files {
     'html/index.html',
